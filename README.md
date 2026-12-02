@@ -1,21 +1,112 @@
-
 <div align="center">
 
 # M3U8 Playlist Generator
 
-### Your music library. Organized into playlists. Automatically.
+### Your folders, turned into playlists. Automatically.
 
-A lightweight, standalone Windows utility that scans your music folders and creates clean, naturally sorted **M3U8 playlists** — one playlist for every folder containing audio.
+A one-file Windows utility that walks your music library and creates a naturally sorted **M3U8 playlist in every folder that contains audio**.
 
-[**Download the generator**](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest/download/Generate-M3U8.bat)
+No database. No setup wizard. No third-party dependencies. Just put it in your library and run it.
+
+[**Download for Windows**](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest/download/Generate-M3U8.bat) · [Latest release](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest) · [Test report](docs/TEST-REPORT.md)
 
 ![Version](https://img.shields.io/badge/version-1.0.1-6C5CE7?style=flat-square)
 ![Windows](https://img.shields.io/badge/platform-Windows-2675E8?style=flat-square&logo=windows)
-![PowerShell](https://img.shields.io/badge/runtime-Windows%20PowerShell%205.1-5391FE?style=flat-square&logo=powershell)
-![M3U8](https://img.shields.io/badge/output-M3U8-6C5CE7?style=flat-square)
+![PowerShell](https://img.shields.io/badge/runtime-PowerShell%205.1-5391FE?style=flat-square&logo=powershell)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-16A085?style=flat-square)
 
 </div>
+
+---
+
+<table>
+<tr>
+<td align="center" width="25%">
+
+**One playlist**
+
+per audio folder
+
+</td>
+<td align="center" width="25%">
+
+**Natural sorting**
+
+Track 2 before Track 10
+
+</td>
+<td align="center" width="25%">
+
+**Your playlists**
+
+protected, not overwritten
+
+</td>
+<td align="center" width="25%">
+
+**Safe updates**
+
+with recovery handling
+
+</td>
+</tr>
+</table>
+
+## From music folders to ready-to-play playlists
+
+Drop `Generate-M3U8.bat` into the root of your library and double-click it. The generator scans the folders below it and creates one playlist alongside the audio files in each folder.
+
+```text
+Your Music/
+├── Generate-M3U8.bat
+├── Artist A/
+│   ├── Album One/
+│   │   ├── 01 - Track One.flac
+│   │   ├── 02 - Track Two.flac
+│   │   └── Album One.m3u8       ← generated
+│   └── Album Two/
+│       ├── 01 - Intro.mp3
+│       ├── 02 - Main Theme.mp3
+│       └── Album Two.m3u8       ← generated
+└── Artist B/
+    ├── Track 1.ogg
+    ├── Track 2.ogg
+    └── Artist B.m3u8             ← generated
+```
+
+Each playlist contains the audio files directly inside its own folder. Nested folders get their own playlists; folders without audio do not.
+
+## Three steps. That's it.
+
+1. **Download** [`Generate-M3U8.bat`](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest/download/Generate-M3U8.bat).
+2. **Place it** in the root of your music library.
+3. **Run it** and open the generated playlists in your music player.
+
+The BAT file's location defines the library root. It is self-contained: no installer, configuration file, administrator rights or separate script.
+
+## Designed not to wreck your library
+
+The important part isn't just creating playlists. It's knowing which playlists are safe to manage.
+
+- **Only recognises its own output.** Generated playlists carry a marker and must match the exact format before the tool will update or remove them.
+- **Leaves personal playlists alone.** Hand-made, edited, reordered, copied, malformed or unrecognised playlists are kept.
+- **Respects read-only files.** A read-only playlist is treated as deliberately locked.
+- **Writes defensively.** New content is written and flushed to a temporary file before the existing playlist is replaced. If the swap fails, the old version is restored where possible.
+- **Cleans up stale output carefully.** A generated playlist is removed when its folder no longer contains audio; unrecognised playlists are never swept away.
+
+This is a repeatable library-maintenance tool, not a one-shot export. Run it again after adding, moving or renaming music.
+
+## At a glance
+
+| | |
+|---|---|
+| **Audio formats** | MP3, FLAC, WAV, AAC, M4A, OGG, OPUS, WMA, AIFF, AIF |
+| **Sorting** | Windows Explorer natural sort, with a built-in fallback |
+| **Playlist format** | UTF-8 without BOM, Windows CRLF line endings |
+| **Playlist entries** | Bare file names relative to the playlist folder |
+| **Operating system** | Windows 10/11 |
+| **Runtime** | Built-in Windows PowerShell 5.1 |
+| **Dependencies** | None |
 
 ---
 
