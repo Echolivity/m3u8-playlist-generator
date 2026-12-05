@@ -428,6 +428,19 @@ Run-Test '09b' 'Edited or non-UTF-8 stale rename playlists are preserved' 'Execu
     Assert (Test-SameBytes $AnsiSnap (Get-Bytes (Join-Path $L 'New Ansi/Old Ansi.m3u8'))) 'non-UTF-8 stale playlist unchanged byte-for-byte'
 }
 
+
+Run-Test '09c' 'Drive-root naming falls back to playlist.m3u8' 'Executed' {
+    if (-not $OnWindows) { Skip 'Drive-root path semantics are Windows-specific.' }
+    $L = New-Library 'drive-root-name'
+    New-Audio $L @('track.mp3')
+    $Key = '$Leaf = [System.IO.Path]::GetFileName($Folder.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar))'
+    $Replacement = '$Leaf = [System.IO.Path]::GetFileName([System.IO.Path]::GetPathRoot($env:SystemDrive).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar))'
+    $r = Invoke-Generator $L @{ $Key = $Replacement }
+    Assert ($r.ExitCode -eq 0) "exit code 0, got $($r.ExitCode)"
+    Assert (Test-Path -LiteralPath (Join-Path $L 'playlist.m3u8')) 'drive-root fallback playlist name used'
+    Assert-Equal @('track.mp3') (Get-Entries (Join-Path $L 'playlist.m3u8')) 'root-level audio listed'
+}
+
 Run-Test '10' 'Deleted and moved audio files' 'Executed' {
     $L = New-Library 'deleted'
     New-Audio $L @('A/1.mp3', 'A/2.mp3', 'A/3.mp3', 'B/x.mp3')
