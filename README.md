@@ -100,7 +100,7 @@ This is a repeatable library-maintenance tool, not a one-shot export. Run it aga
 
 | | |
 |---|---|
-| **Audio formats** | MP3, FLAC, WAV, AAC, M4A, OGG, OPUS, WMA, AIFF, AIF |
+| **Audio formats** | MP3, FLAC, WAV, AAC, M4A, OGG, OPUS, WMA, AIFF, AIF, APE |
 | **Sorting** | Windows Explorer natural sort, with a built-in fallback |
 | **Playlist format** | UTF-8 without BOM, Windows CRLF line endings |
 | **Playlist entries** | Bare file names relative to the playlist folder |
@@ -159,7 +159,7 @@ call "D:\Music\Generate-M3U8.bat"
 
 ## Supported formats
 
-`MP3` · `FLAC` · `WAV` · `AAC` · `M4A` · `OGG` · `OPUS` · `WMA` · `AIFF` · `AIF` (any letter case)
+`MP3` · `FLAC` · `WAV` · `AAC` · `M4A` · `OGG` · `OPUS` · `WMA` · `AIFF` · `AIF` · `APE` (any letter case)
 
 ## Behaviour in detail
 
