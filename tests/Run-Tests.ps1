@@ -308,6 +308,18 @@ Run-Test '06' 'Duplicate file names in different folders' 'Executed' {
     Assert-Equal @('song.mp3') (Get-Entries (Join-Path $L 'B/B.m3u8')) 'folder B'
 }
 
+Run-Test '06b' 'APE audio files are indexed and recognised on rerun' 'Executed' {
+    $L = New-Library 'ape'
+    New-Audio $L @('APE Album/01 - Intro.ape', 'APE Album/02 - Theme.APE')
+    $r = Invoke-Generator $L
+    Assert ($r.ExitCode -eq 0) "exit code 0, got $($r.ExitCode)"
+    $P = Join-Path $L 'APE Album/APE Album.m3u8'
+    Assert-Equal @('01 - Intro.ape', '02 - Theme.APE') (Get-Entries $P) 'both APE extensions listed'
+    $r = Invoke-Generator $L
+    Assert ($r.ExitCode -eq 0) "rerun exit code 0, got $($r.ExitCode)"
+    Assert ((Get-Count $r 'Playlists unchanged') -eq 1) 'APE playlist ownership recognised on rerun'
+}
+
 Run-Test '07' 'Existing generated playlist: update and no-op rerun' 'Executed' {
     $L = New-Library 'update'
     New-Audio $L @('A/1.mp3', 'A/2.mp3')
