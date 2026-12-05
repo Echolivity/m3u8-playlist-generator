@@ -403,6 +403,31 @@ Run-Test '09' 'Empty-folder and renamed-folder reconciliation' 'Executed' {
     Assert ((Get-Count $r 'Stale removed') -eq 2) "2 stale removed, got $(Get-Count $r 'Stale removed')"
 }
 
+
+Run-Test '09b' 'Edited or non-UTF-8 stale rename playlists are preserved' 'Executed' {
+    $L = New-Library 'rename-edited'
+    New-Audio $L @('Old Edited/1.mp3', 'Old Ansi/1.mp3')
+    [void](Invoke-Generator $L)
+
+    $Edited = Join-Path $L 'Old Edited/Old Edited.m3u8'
+    [System.IO.File]::AppendAllText($Edited, "# User-edited copy`r`n", $Utf8)
+    $EditedSnap = Get-Bytes $Edited
+
+    $Ansi = Join-Path $L 'Old Ansi/Old Ansi.m3u8'
+    [System.IO.File]::WriteAllBytes($Ansi, [byte[]]@(0x23,0x45,0x58,0x54,0x4D,0x33,0x55,0x0D,0x0A,0x43,0x61,0x66,0xE9,0x0D,0x0A))
+    $AnsiSnap = Get-Bytes $Ansi
+
+    Rename-Item -LiteralPath (Join-Path $L 'Old Edited') 'New Edited'
+    Rename-Item -LiteralPath (Join-Path $L 'Old Ansi') 'New Ansi'
+    $r = Invoke-Generator $L
+    Assert ($r.ExitCode -eq 0) "exit code 0, got $($r.ExitCode)"
+    Assert (Test-Path -LiteralPath (Join-Path $L 'New Edited/New Edited.m3u8')) 'new playlist generated for edited-copy folder'
+    Assert (Test-Path -LiteralPath (Join-Path $L 'New Edited/Old Edited.m3u8')) 'edited stale playlist retained'
+    Assert (Test-SameBytes $EditedSnap (Get-Bytes (Join-Path $L 'New Edited/Old Edited.m3u8'))) 'edited stale playlist unchanged byte-for-byte'
+    Assert (Test-Path -LiteralPath (Join-Path $L 'New Ansi/Old Ansi.m3u8')) 'non-UTF-8 stale playlist retained'
+    Assert (Test-SameBytes $AnsiSnap (Get-Bytes (Join-Path $L 'New Ansi/Old Ansi.m3u8'))) 'non-UTF-8 stale playlist unchanged byte-for-byte'
+}
+
 Run-Test '10' 'Deleted and moved audio files' 'Executed' {
     $L = New-Library 'deleted'
     New-Audio $L @('A/1.mp3', 'A/2.mp3', 'A/3.mp3', 'B/x.mp3')
