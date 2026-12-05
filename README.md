@@ -8,7 +8,7 @@ A one-file Windows utility that walks your music library and creates a naturally
 
 No database. No setup wizard. No third-party dependencies. Just put it in your library and run it.
 
-[**Download for Windows**](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest/download/Generate-M3U8.bat) · [Latest release](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest) · [Test report](docs/TEST-REPORT.md)
+[**Download for Windows**](https://raw.githubusercontent.com/Echolivity/m3u8-playlist-generator/main/Generate-M3U8.bat) · [Source repository](https://github.com/Echolivity/m3u8-playlist-generator) · [Test report](docs/TEST-REPORT.md)
 
 ![Version](https://img.shields.io/badge/version-1.0.1-6C5CE7?style=flat-square)
 ![Windows](https://img.shields.io/badge/platform-Windows-2675E8?style=flat-square&logo=windows)
@@ -78,7 +78,7 @@ Each playlist contains the audio files directly inside its own folder. Nested fo
 
 ## Three steps. That's it.
 
-1. **Download** [`Generate-M3U8.bat`](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest/download/Generate-M3U8.bat).
+1. **Download** [`Generate-M3U8.bat`](https://raw.githubusercontent.com/Echolivity/m3u8-playlist-generator/main/Generate-M3U8.bat).
 2. **Place it** in the root of your music library.
 3. **Run it** and open the generated playlists in your music player.
 
@@ -142,7 +142,7 @@ Each playlist lists the audio files directly inside its own folder. Subfolders g
 
 ## Get started
 
-1. Download `Generate-M3U8.bat` from the [latest release](https://github.com/Echolivity/m3u8-playlist-generator/releases/latest).
+1. Download [`Generate-M3U8.bat`](https://raw.githubusercontent.com/Echolivity/m3u8-playlist-generator/main/Generate-M3U8.bat).
 2. Place it in the root folder of your music library.
 3. Double-click it.
 4. Read the summary, then press any key to close the window.
