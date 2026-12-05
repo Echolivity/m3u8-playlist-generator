@@ -259,7 +259,7 @@ Errors               : 0
 
 ## Testing
 
-`tests\Run-Tests.ps1` builds temporary libraries and checks 27 scenarios, including Unicode names, natural sorting, protection of hand-made playlists, stale cleanup, hidden/system files, links, read-only files, failed and interrupted writes, and a 10,000-file library. See [docs/TEST-REPORT.md](docs/TEST-REPORT.md) for the latest results.
+`tests\Run-Tests.ps1` builds temporary libraries and checks 30 scenarios, including Unicode names, natural sorting, protection of hand-made playlists, stale cleanup, hidden/system files, links, read-only files, failed and interrupted writes, and a 10,000-file library. See [docs/TEST-REPORT.md](docs/TEST-REPORT.md) for the latest results.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\Run-Tests.ps1 -Report tests\results\windows.md
