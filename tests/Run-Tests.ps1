@@ -648,6 +648,20 @@ Run-Test '16f' 'Listing fails part-way: folder left unchanged' 'Fault-injected' 
     Assert (Test-SameBytes $Snap (Get-Bytes $P)) 'playlist not rewritten from a partial view'
 }
 
+
+Run-Test '16g' 'Path-too-long enumeration failure leaves folder unchanged' 'Fault-injected' {
+    $L = New-Library 'longpath'
+    New-Audio $L @('LongPath/1.mp3', 'LongPath/2.mp3')
+    [void](Invoke-Generator $L)
+    $P = Join-Path $L 'LongPath/LongPath.m3u8'
+    $Snap = Get-Bytes $P
+    $Patch = @{ '$Enum = ([System.IO.DirectoryInfo]::new($Folder)).EnumerateFileSystemInfos().GetEnumerator()' = "if (`$Folder -like '*LongPath*') { throw [System.IO.PathTooLongException]::new('Injected long path') }; `$Enum = ([System.IO.DirectoryInfo]::new(`$Folder)).EnumerateFileSystemInfos().GetEnumerator()" }
+    $r = Invoke-Generator $L $Patch
+    Assert ($r.ExitCode -eq 1) "exit code 1, got $($r.ExitCode)"
+    Assert ($r.Output -match 'Folder could not be read') 'path enumeration failure reported'
+    Assert (Test-SameBytes $Snap (Get-Bytes $P)) 'existing playlist unchanged byte-for-byte'
+}
+
 Run-Test '17' "Large library ($LargeCount files)" 'Executed' {
     $L = New-Library 'large'
     $PerFolder = 20
