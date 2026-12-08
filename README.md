@@ -80,9 +80,16 @@ Each playlist contains the audio files directly inside its own folder. Nested fo
 
 1. **Download** [`Generate-M3U8.bat`](https://raw.githubusercontent.com/Echolivity/m3u8-playlist-generator/main/Generate-M3U8.bat).
 2. **Place it** in the root of your music library.
-3. **Run it** and open the generated playlists in your music player.
+3. **Run it** by double-clicking. Read the summary, press any key to close the window, then open the generated playlists in your music player.
 
-The BAT file's location defines the library root. It is self-contained: no installer, configuration file, administrator rights or separate script.
+The BAT file's location defines the library root. It is self-contained: no installer, configuration file, administrator rights or separate script. Run it again whenever your library changes and the playlists follow.
+
+For scheduled or scripted runs, set `M3U8_NO_PAUSE=1` to skip the final key press:
+
+```bat
+set M3U8_NO_PAUSE=1
+call "D:\Music\Generate-M3U8.bat"
+```
 
 ## Designed not to wreck your library
 
@@ -100,7 +107,7 @@ This is a repeatable library-maintenance tool, not a one-shot export. Run it aga
 
 | | |
 |---|---|
-| **Audio formats** | MP3, FLAC, WAV, AAC, M4A, OGG, OPUS, WMA, AIFF, AIF, APE |
+| **Audio formats** | MP3, FLAC, WAV, AAC, M4A, OGG, OPUS, WMA, AIFF, AIF, APE¹ |
 | **Sorting** | Windows Explorer natural sort, with a built-in fallback |
 | **Playlist format** | UTF-8 without BOM, Windows CRLF line endings |
 | **Playlist entries** | Bare file names relative to the playlist folder |
@@ -110,56 +117,11 @@ This is a repeatable library-maintenance tool, not a one-shot export. Run it aga
 
 ---
 
-## The idea
-
-A simple utility for people with local music libraries.
-
-Place the BAT file in your library, run it, and it recursively scans the folder structure. Every folder containing supported audio gets its own M3U8 playlist. Run it again whenever your library changes and the playlists follow.
-
-No database. No configuration. No separate script to install.
-
-## How it works
-
-```text
-Your Music/
-├── Generate-M3U8.bat
-├── Artist A/
-│   ├── Album One/
-│   │   ├── 01 - Track One.flac
-│   │   ├── 02 - Track Two.flac
-│   │   └── Album One.m3u8
-│   └── Album Two/
-│       ├── 01 - Intro.mp3
-│       ├── 02 - Main Theme.mp3
-│       └── Album Two.m3u8
-└── Artist B/
-    ├── Track 1.ogg
-    ├── Track 2.ogg
-    └── Artist B.m3u8
-```
-
-Each playlist lists the audio files directly inside its own folder. Subfolders get their own playlists. A folder without audio gets no playlist.
-
-## Get started
-
-1. Download [`Generate-M3U8.bat`](https://raw.githubusercontent.com/Echolivity/m3u8-playlist-generator/main/Generate-M3U8.bat).
-2. Place it in the root folder of your music library.
-3. Double-click it.
-4. Read the summary, then press any key to close the window.
-5. Open the playlists in your music player.
-
-The folder that contains the BAT file is the library root; the BAT file needs nothing else and can be copied anywhere.
-
-For scheduled or scripted runs, set `M3U8_NO_PAUSE=1` to skip the final key press:
-
-```bat
-set M3U8_NO_PAUSE=1
-call "D:\Music\Generate-M3U8.bat"
-```
-
 ## Supported formats
 
 `MP3` · `FLAC` · `WAV` · `AAC` · `M4A` · `OGG` · `OPUS` · `WMA` · `AIFF` · `AIF` · `APE` (any letter case)
+
+¹ APE support is on `main` (the download link above) but not yet in a tagged release; see the Unreleased section of the [changelog](CHANGELOG.md).
 
 ## Behaviour in detail
 
@@ -259,7 +221,7 @@ Errors               : 0
 
 ## Testing
 
-`tests\Run-Tests.ps1` builds temporary libraries and checks 31 scenarios, including Unicode names, natural sorting, protection of hand-made playlists, stale cleanup, hidden/system files, links, read-only files, failed and interrupted writes, and a 10,000-file library. See [docs/TEST-REPORT.md](docs/TEST-REPORT.md) for the latest results.
+`tests\Run-Tests.ps1` builds temporary libraries and checks 31 scenarios, including Unicode names, natural sorting, protection of hand-made playlists, stale cleanup, hidden/system files, links, read-only files, failed and interrupted writes, and a 10,000-file library. The 1.0.1 release was verified with the first 27 of these; see [docs/TEST-REPORT.md](docs/TEST-REPORT.md) for those results.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\Run-Tests.ps1 -Report tests\results\windows.md

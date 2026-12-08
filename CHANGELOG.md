@@ -1,11 +1,12 @@
 # Changelog
 
+All notable changes to this project are documented here. The project uses [Semantic Versioning](https://semver.org/).
+
 ## [Unreleased]
 
 ### Added
 - Added support for Monkey's Audio (`.ape`) files. APE files are indexed by filename like the other supported formats; no audio decoding is required.
-
-All notable changes to this project are documented here. The project uses [Semantic Versioning](https://semver.org/).
+- The test suite now covers 31 scenarios (up from 27 in 1.0.1).
 
 ## [1.0.1] — 2026-11-25
 
